@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For the one and only apsara! 💕</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #ffb6e6, #ffd6f6, #ffc2f0, #ff9de2);
+    background-size: 400% 400%;
+    animation: gradientBG 8s ease infinite;
+    overflow: hidden;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    width: 380px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    color: white;
+    position: relative;
+}
+
+h2 { margin-bottom: 15px; }
+
+.photo {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: 1s;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    background: white;
+    color: #ff4da6;
+    font-weight: bold;
+}
+
+button:hover {
+    transform: scale(1.07);
+    background: #ff4da6;
+    color: white;
+}
+
+.message {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.heart {
+    font-size: 35px;
+    margin-bottom: 10px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: red;
+    top: 0;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+
+
+<div class="card">
+    <div class="heart">💖</div>
+    <h2 id="question">Loading...</h2>
+    <img id="photo" class="photo" src="o.jpeg">
+    <div id="answers"></div>
+    <div class="message" id="message"></div>
+</div>
+
+<script>
+
+let currentQuestion = 0;
+let slideshowInterval;
+
+const questions = [
+    {
+        question: "Who is the most beautiful girl in the world?",
+        answers: ["Someone else 🤔", "A random model 😌", "Aaryaaaaaaaaa 💖"],
+        correct: 2
+    },
+    {
+        question: "Who owns my whole heart?",
+        answers: ["My phone 📱", "Aaryaaaaaaaaa 💕", "Pizza 🍕"],
+        correct: 1
+    },
+    {
+        question:"Till what age will you Love me?",
+        answers:["Twenty!","Twenty five!","Till aarya turns ugly(infintetime as aarya could never turn ugly)"],
+        correct: 2
+    },
+    {
+        question:"Will you give me the right to heran you?",
+        answers:["Not at all","yaar jaa ne heran nai kar!!!!","yes ofcourse handsome:)"],
+        correct: 2
+    },
+    
+    {
+        question:"Are you ready for the most important question?!!!!",
+        answers:["oh gosh yes!!!"],
+        correct:0
+    },
+    {
+        question:"Why are you so bhondu?HAHAHAHA",
+        answers:[" it was fun pranking you:)"],
+        correct:0
+    },
+    {
+        question:"Now lets be serious are you ready for the question that could change your life?!!",
+        answers:["yessssss"],
+        correct:0
+    },
+    {question:"oh gosh i am so nervous asking this!!Comfort me:)",
+    answers:["hold my hand"],
+    correct:0
+},
+{
+    question:"last thing before the final question, ijust wanna say.....",
+        answers:["..."],
+        correct :0
+    },
+
+{
+    question:"Idk how to say this but....",
+    answers:["..."],
+    correct:0,
+},
+{
+    question:"okay so.. I always had a crush on you...",
+    answers:["wtf?!"],
+    correct:0
+},
+{
+    question:"I was so scared to tell you this but now that i have told i wanna ask you something...",
+    answers:[".."],
+    correct:0
+},
+    {
+        question: "ON this day 14th of feb, The day of LOVE Will you be MINE...Again?",
+        answers: ["No 😝", "Maybe 🤨", "YES 💖"],
+        correct: 2
+    }
+];
+
+
+
+const memories = [
+    "o.jpeg",
+    
+    "n.jpeg",
+    "m.jpeg",
+    "k.jpeg",
+    "j.jpeg",
+    "i.jpeg",
+    "h.jpeg",
+    "g.jpeg",
+    "f.jpeg",
+    "e.jpeg",
+    "d.jpeg",
+    "c.jpeg",
+    
+    "b.jpeg",
+    "a.jpeg"
+    
+
+];
+
+
+
+function startSlideshow() {
+    let index = 0;
+
+    // Show first image immediately
+    document.getElementById("photo").src = memories[index];
+
+    slideshowInterval = setInterval(() => {
+        index = (index + 1) % memories.length;
+        document.getElementById("photo").src = memories[index];
+    }, 2500);
+}
+
+
+function loadQuestion() {
+    document.getElementById("message").innerText = "";
+    document.getElementById("question").innerText = questions[currentQuestion].question;
+
+    const answerContainer = document.getElementById("answers");
+    answerContainer.innerHTML = "";
+
+    questions[currentQuestion].answers.forEach((answer, index) => {
+        const btn = document.createElement("button");
+        btn.innerText = answer;
+        btn.onclick = () => checkAnswer(index);
+        answerContainer.appendChild(btn);
+    });
+}
+
+function checkAnswer(selectedIndex) {
+    if (selectedIndex === questions[currentQuestion].correct) {
+        currentQuestion++;
+
+        if (currentQuestion < questions.length) {
+            loadQuestion();
+        } else {
+            clearInterval(slideshowInterval);
+            showCelebration();
+        }
+    } else {
+        document.getElementById("message").innerText = "Muje laga hi tu bhondu hai, Wrong answer:|";
+    }
+}
+
+function showCelebration() {
+    document.querySelector(".card").innerHTML = `
+        <div class="heart">💖</div>
+        <h2>YAYYYYY 😍</h2>
+        <img src="l.jpeg" class="photo">
+        <p> wait whattttt my CRUSH ACCEPTED MY PROPOSAL!!!!!!!IS THIS A DREAMMMM I CANT BELIEVE THISSSSS!!!LETSGOOO !!💕</p>
+        <p>I love you sweetheart 🥰 I LOVE YOUUU SOOO MUCHHHH</p>
+        <p>YOu are juss so amazing that you make me fall for you again and again and which is why i alwas feel like making 
+            you mine again and again! I am so happy that i could make you mine again!</p>
+    `;
+    launchConfetti();
+}
+
+function launchConfetti() {
+    for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.background = ["#ff4da6","#ffd700","#ffffff","#ff99cc"][Math.floor(Math.random()*4)];
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 3000);
+    }
+}
+
+startSlideshow();
+loadQuestion();
+
+</script>
+
+</body>
+</html>
